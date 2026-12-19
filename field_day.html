@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-app-name="Field Day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Day | Cougar Track</title>
+<meta name="description" content="Seven track and field events under the lights: 100 m dash, hurdles, long jump, shot put, high jump, javelin and pole vault. Win medals, open bigger meets and unlock uniforms.">
+<meta name="theme-color" content="#170e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games/field_day.css">
+</head>
+<body data-scr="load">
+<canvas id="gm-cv" aria-label="Field Day stadium"></canvas>
+<div id="gm-hud"><div id="gm-info"><div id="gm-evn"></div><div id="gm-sub"></div><div id="gm-tries"></div><div id="gm-tar" aria-label="Marks for bronze, silver and gold"></div></div>
+<div id="gm-mid"><div id="gm-clock"></div><div id="gm-map"><i></i><i></i><i></i><i></i></div></div><div id="gm-spd"><u></u></div><div id="gm-tip" role="status"></div><div id="gm-keys"></div></div>
+<main id="gm-ui"></main>
+<div id="gm-pad"><button data-k="left" aria-label="Run, left foot">&#9664;</button><button data-k="right" aria-label="Run, right foot">&#9654;</button><button data-k="act">GO</button></div>
+<div id="gm-bar"><a class="gm-back" href="./#games">&larr; Cougar Track</a><span class="sp"></span><button class="gm-ic" data-mute></button><button class="gm-ic" data-pause aria-label="Pause"></button></div>
+<div id="gm-load">Turning on the lights...</div>
+<noscript>Field Day needs JavaScript turned on.</noscript>
+<script src="games/atlas.js"></script>
+<script src="games/team.js"></script>
+<script src="games/field_day.js"></script>
+</body>
+</html>

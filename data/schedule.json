@@ -1,0 +1,40 @@
+{
+"source": "athletic.net team 2079 calendar, 2027 outdoor",
+"pulledAt": "2026-12-18T23:32:11.623Z",
+"meets": [
+{
+"anetId": 678522,
+"name": "Southern Idaho Track & Field Clinic",
+"date": "2027-01-16",
+"loc": "Twin Falls"
+},
+{
+"anetId": 678413,
+"name": "DirectCom Invite",
+"date": "2027-04-23",
+"end": "2027-04-24",
+"loc": ""
+},
+{
+"anetId": 678683,
+"name": "Tiger / Grizz Track and Field Invitational",
+"date": "2027-04-30",
+"end": "2027-05-01",
+"loc": "Idaho Falls HS"
+},
+{
+"key": "district",
+"name": "District Championships",
+"date": "2027-05-13",
+"end": "2027-05-14",
+"loc": ""
+},
+{
+"key": "state",
+"name": "State Championships (4A/3A/2A)",
+"date": "2027-05-21",
+"end": "2027-05-22",
+"loc": ""
+}
+]
+}

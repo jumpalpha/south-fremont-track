@@ -1,3 +1,2 @@
-// The public site. Until API_URL is filled in, visitors see public pages only and nobody gets coach tools.
-// To turn on coach sign-in, sign-ups and photos, put the Apps Script web app URL in API_URL (steps: backend/README.md).
-window.SF_CONFIG = { API_URL: '', DEMO_DATA: 'data/site.json', PUBLIC_VIEW: true };
+// The team sheet's web app (Apps Script). Steps: backend/README.md. If API_URL is ever emptied, visitors see public pages only.
+window.SF_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbz2sqYRPAPLpzb8gm_FVX4Ke9I8EsEl0UC5ahXBQsTYQVLCdsICaDaG-ske1nxOhy7N/exec', DEMO_DATA: 'data/site.json', PUBLIC_VIEW: true };

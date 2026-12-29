@@ -15,7 +15,7 @@ Use the Google account that should own the team's data. Plan to keep that accoun
 Reload the Sheet and a **Cougar Track** menu shows up next to Help. Use it to see the team code and PINs, add a coach, or remove one.
 
 - Give each coach only their own PIN. Coaches can see paperwork, roll and sign-ups.
-- Give athletes the team code. It only lets them send a sign-up.
+- Give athletes the team code. It lets them send a sign-up or an absence request.
 - To change the team code, open Apps Script, then Project Settings, then Script properties, and edit `TEAM_CODE`.
 - Never put a PIN, the team code or `INGEST_KEY` on the website or in GitHub.
 - Too many wrong tries pauses new sign-ins for 15 minutes. Coaches who signed in within the last 6 hours keep working.

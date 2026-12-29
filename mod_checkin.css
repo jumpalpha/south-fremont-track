@@ -1,0 +1,16 @@
+/* mod_checkin */
+.ck-me{display:flex;align-items:center;gap:12px;font-size:20px;margin:0 0 14px}
+.ck-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.ck-card{margin-bottom:16px}.ck-card h3{margin:0 0 6px}.ck-card form{display:grid;gap:14px;margin:12px 0}.ck-card input:not([type=hidden]),.ck-card select{width:100%;min-height:46px;font-size:16px}
+#ckCode{font:700 28px/1.2 "Geist Mono",monospace;letter-spacing:.2em;min-height:60px;text-align:center}#ckCode::placeholder{font:500 16px Geist,sans-serif;letter-spacing:0}
+.ck-ok{border-left:4px solid var(--ok);padding:4px 0 4px 12px;font-size:18px;margin:12px 0}
+.ck-err{margin:0;font-weight:600;color:color-mix(in srgb,var(--bad) 70%,var(--ink))}.ck-err:empty{display:none}
+.ck-seg{display:flex;flex-wrap:wrap;gap:6px}.ck-seg .chip{min-height:44px}
+.ck-names{display:grid;gap:8px;margin-top:12px}.ck-who{display:grid;gap:2px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:56px}.ck-who small{color:var(--mute)}
+.ck-mine{list-style:none;margin:0;padding:0}.ck-mine li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.ck-mine li:first-child{border:0}.ck-mine small{display:block;color:var(--mute);font-size:14px}.ck-mine .mini{min-height:44px;flex:none}
+.ck-panel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:12px}.ck-panel>.meta{margin:0;width:100%}
+.ck-code small{display:block;color:var(--mute);font-size:13px}.ck-code b{font:700 38px/1 "Geist Mono",monospace;letter-spacing:.08em}
+.ck-pt{flex:1 1 200px}.ck-pt small{display:block;color:var(--mute);font-size:14px}.ck-pb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ck-ask{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.ck-ask>div:first-child{display:grid;gap:2px;flex:1 1 240px}
+.hq-m .ck-b{display:block;font-size:12.5px;font-weight:600;font-style:normal;color:var(--redk)}.hq-m .ck-b:empty{display:none}
+@media(max-width:760px){.ck-grid{grid-template-columns:minmax(0,1fr);gap:0}}

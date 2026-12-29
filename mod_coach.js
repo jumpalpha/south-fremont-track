@@ -76,13 +76,14 @@ function hqItems(){
   else if(prac.length)push(0,'roll','Take roll',`Practice today${prac[0].time?' at '+prac[0].time:''}. Nobody is marked yet.`,'#roll',N);
   else push(3,'roll','No roll needed today','No practice on the calendar.','#roll');
   if(!prac.length&&inSeason(t)&&wd&&wd<6&&!meetToday)push(1,'cal','Post today\'s practice','Athletes can\'t see a plan for today yet.','#practice');
+  const ask=TT.checkin.open();if(ask.length)push(ask.some(x=>x.from<=TT.add(t,1))?0:1,'hand','Answer absence requests',ask.slice(0,3).map(x=>nm(ath(x.ath))).join(', ')+(ask.length>3?` and ${ask.length-3} more`:''),'#roll/requests',ask.length,'data-ck-hq');
   const ms=missingLately(),rd=rollDates();
   if(ms.length)push(rd[0]&&days(rd[0],t)<=14?1:2,'ask','Missing practice lately',ms.slice(0,3).map(x=>nm(x.a)).join(', ')+(ms.length>3?` and ${ms.length-3} more`:''),'#roll/attendance',ms.length);
   else if(rd.length)push(3,'ask','Nobody is missing lately','No one has 2 absences in a row.','#roll/attendance');
   const up=s.meets.filter(m=>m.date>=t).sort((a,b)=>a.date<b.date?-1:1);
   s.meets.filter(m=>m.date>=t).forEach(m=>{const l=Object.entries((s.signups||{})[m.id]||{}).filter(([id,x])=>x.st=='new'&&ath(id));
     if(l.length)push(days(t,m.date)<=3?0:1,'hand','Approve new sign-ups',`${m.name}, ${short(m.date)}`,'#entries/'+encodeURIComponent(m.id),l.length,`data-hq-meet="${E(m.id)}" data-hq-g="${ath(l[0][0]).g}"`)});
-  let sig=it.some(x=>x.icon=='hand');if(!sig)push(3,'hand','No sign-ups waiting',TT.openMeets().length?pl(TT.openMeets().length,'meet')+' open for sign-ups':'No meets are open for sign-ups.','#entries');
+  let sig=it.some(x=>x.icon=='hand'&&x.href!='#roll/requests');if(!sig)push(3,'hand','No sign-ups waiting',TT.openMeets().length?pl(TT.openMeets().length,'meet')+' open for sign-ups':'No meets are open for sign-ups.','#entries');
   up.forEach((m,i)=>{const n=Object.entries(s.entries[m.id]||{}).filter(([id,e])=>e&&e.length&&ath(id)).length,dm=days(t,m.date),end=m.regEnd?new Date(m.regEnd):null,ok=end&&!isNaN(end),left=ok?days(t,TT.ds(end)):null,closed=ok&&end<new Date();
     if(i&&!(ok&&!closed&&left<=10))return;
     const dl=closed?'Entries are closed':ok?`Entries due ${end.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`:'No entry deadline listed',
@@ -127,15 +128,15 @@ const inF=a=>R.f=='All'||(R.f=='M'||R.f=='F'?a.g==R.f:a.group==R.f);
 const chipsF=()=>{const l=S().athletes,o=[['All','Everyone',l.length],['M','Boys',l.filter(a=>a.g=='M').length],['F','Girls',l.filter(a=>a.g=='F').length],...GK.map(k=>[k,k,l.filter(a=>a.group==k).length])].filter(x=>x[2]||x[0]=='All'||x[0]==R.f);
   return `<div class="hq-chips" role="group" aria-label="Who to show">${o.map(([k,n,c])=>`<button type="button" class="chip" data-hq-f="${E(k)}" aria-pressed="${R.f==k}">${E(n)} <small>${c}</small></button>`).join('')}</div>`};
 const find=ph=>`<input type="search" class="hq-q" data-hq-q placeholder="${ph}" aria-label="${ph}" value="${E(R.q)}" autocomplete="off" enterkeyhint="go">`;
-const tabs=p=>`<div class="hq-tabs" role="navigation" aria-label="Roll pages">${[['','Roll call'],['attendance','Attendance'],['paperwork','Paperwork'],['notes','Notes']].map(([k,n])=>`<a href="#roll${k?'/'+k:''}" ${p==k?'aria-current="page"':''}>${n}</a>`).join('')}</div>`;
+const tabs=p=>`<div class="hq-tabs" role="navigation" aria-label="Roll pages">${[['','Roll call'],['attendance','Attendance'],['paperwork','Paperwork'],['requests','Requests'],['notes','Notes']].map(([k,n])=>`<a href="#roll${k?'/'+k:''}" ${p==k?'aria-current="page"':''}>${n}</a>`).join('')}</div>`;
 const rowAttrs=a=>`data-hq-row="${E(a.id)}" data-g="${E(a.g)}" data-group="${E(a.group)}" data-n="${E(nm(a).toLowerCase())}"`;
 const none=`<p class="hq-none empty" hidden>No athletes match. Clear the search or pick another group.</p>`;
 const nobody=`<div class="empty"><p><b>No athletes yet.</b> Add your roster on the <a href="#data">Import / Export</a> page first.</p></div>`;
 function rollView(){const day=marksOn(rd()),t=today();
   return `<div class="hq-tools"><div class="hq-dt"><button type="button" class="mini" data-hq-day="-1" aria-label="Day before">‹</button><input type="date" id="hqDate" value="${rd()}" max="${t}" aria-label="Practice date"><button type="button" class="mini" data-hq-day="1" aria-label="Day after" ${rd()>=t?'disabled':''}>›</button>${rd()!=t?'<button type="button" class="mini" data-hq-day="0">Today</button>':''}</div>${find('Find a name')}</div>
-    ${chipsF()}
+    ${TT.checkin.panel(rd())}${chipsF()}
     <p class="meta hq-tip">Tap a name for <b>Here</b>. Or tap only who is late or gone, then mark the rest here. Tap a mark again to clear it.</p>
-    <div class="hq-rows">${roster().map(a=>{const v=day[a.id]||'';return `<div class="hq-r" ${rowAttrs(a)} data-s="${v}"><button type="button" class="hq-m" data-hq-mark="P" aria-pressed="${v=='P'}" aria-label="${E(nm(a))}, here"><i>${ic('check',18)}</i><span><b>${E(a.first)} ${E(a.last)}</b><small>${E(a.group||'No group')} · ${E(a.grade)}</small></span></button>${['L','E','A'].map(k=>`<button type="button" class="hq-k" data-hq-mark="${k}" aria-pressed="${v==k}" aria-label="${E(nm(a))}, ${ST[k].toLowerCase()}">${k=='E'?'Exc':k=='A'?'Abs':'Late'}</button>`).join('')}<button type="button" class="hq-more" data-hq-open="${E(a.id)}" aria-label="${E(nm(a))}: history and notes">${ic('dots',20)}</button></div>`}).join('')}</div>${none}
+    <div class="hq-rows">${roster().map(a=>{const v=day[a.id]||'';return `<div class="hq-r" ${rowAttrs(a)} data-s="${v}"><button type="button" class="hq-m" data-hq-mark="P" aria-pressed="${v=='P'}" aria-label="${E(nm(a))}, here"><i>${ic('check',18)}</i><span><b>${E(a.first)} ${E(a.last)}</b><small>${E(a.group||'No group')} · ${E(a.grade)}</small><em class="ck-b" data-ck-b="${E(a.id)}">${E(TT.checkin.badge(a.id,rd()))}</em></span></button>${['L','E','A'].map(k=>`<button type="button" class="hq-k" data-hq-mark="${k}" aria-pressed="${v==k}" aria-label="${E(nm(a))}, ${ST[k].toLowerCase()}">${k=='E'?'Exc':k=='A'?'Abs':'Late'}</button>`).join('')}<button type="button" class="hq-more" data-hq-open="${E(a.id)}" aria-label="${E(nm(a))}: history and notes">${ic('dots',20)}</button></div>`}).join('')}</div>${none}
     <div class="hq-bar"><div class="hq-tot" role="group" aria-label="Totals. Tap one to see only those athletes">${[...Object.entries(ST),['-','Left']].map(([k,n])=>`<button type="button" data-hq-show="${k}" aria-pressed="${R.show==k}"><b data-hq-c="${k}">0</b>${n}</button>`).join('')}</div>
       <div class="hq-act"><button type="button" class="btn" data-hq-rest></button><button type="button" class="btn ghost" data-hq-undo disabled>Undo</button><button type="button" class="btn ghost" data-hq-abs>${ic('copy',18)}<span>Copy absent</span></button></div>
       <div class="hq-last" aria-live="polite"></div></div>`}
@@ -156,9 +157,9 @@ function notesView(){const l=roster().map(a=>({a,n:notes(a.id)})).sort((x,y)=>!!
   return `<div class="hq-tools">${find('Find a name to add a note')}</div>${chipsF()}${priv}
     <div class="hq-rows hq-nt">${l.map(({a,n})=>`<button type="button" class="hq-r" ${rowAttrs(a)} data-hq-open="${E(a.id)}"><span class="hq-nm"><b>${E(nm(a))}</b><small>${E(a.group||'No group')} · ${E(a.grade)}</small>${n.length?`<span class="hq-snip">${E(n[n.length-1].text)}</span>`:''}</span><span class="hq-add">${n.length?pl(n.length,'note'):'+ Add'}</span></button>`).join('')}</div>${none}`}
 const priv=`<p class="hq-priv"><b>Coaches only.</b> Athletes and parents never see notes. Every coach with the PIN can.</p>`;
-TT.addView('roll',()=>{const p=['attendance','paperwork','notes'].includes(TT.param)?TT.param:'';
-  return `<section class="band hq hq-still" data-hq-page="${p||'call'}"><div class="wrap"><div class="sec hq-sec"><h2>${{attendance:'Attendance',paperwork:'Paperwork',notes:'Coach notes'}[p]||'Roll call'}</h2>${tabs(p)}</div>
-    ${S().athletes.length?(p=='attendance'?attView():p=='paperwork'?paperView():p=='notes'?notesView():rollView()):nobody}
+TT.addView('roll',()=>{const p=['attendance','paperwork','requests','notes'].includes(TT.param)?TT.param:'';
+  return `<section class="band hq hq-still" data-hq-page="${p||'call'}"><div class="wrap"><div class="sec hq-sec"><h2>${{attendance:'Attendance',paperwork:'Paperwork',requests:'Absence requests',notes:'Coach notes'}[p]||'Roll call'}</h2>${tabs(p)}</div>
+    ${S().athletes.length?(p=='attendance'?attView():p=='paperwork'?paperView():p=='notes'?notesView():p=='requests'?TT.checkin.requests():rollView()):nobody}
     ${p=='notes'?'':'<p class="note">Only coaches can open this page.</p>'}</div></section>`},{coach:true});
 function applyFilter(){const q=R.q.trim().toLowerCase(),call=$('[data-hq-page=call]');let n=0;
   $$('#view [data-hq-row]').forEach(r=>{const d=r.dataset,ok=(R.f=='All'||(R.f=='M'||R.f=='F'?d.g==R.f:d.group==R.f))&&q.split(/\s+/).every(w=>d.n.includes(w))&&(!call||!R.show||(R.show=='-'?!d.s:d.s==R.show));r.hidden=!ok;if(ok)n++});
@@ -195,6 +196,8 @@ function sheet(id){const a=ath(id);if(!a||!TT.COACH)return;const ds=rollDates(),
     ${Object.keys(best).length?`<h4>Best practice times (hand timed)</h4><p class="hq-bt">${Object.values(best).map(t=>`<span>${E(t.drill)} <b>${clock(cs(t.sec))}</b></span>`).join('')}</p>`:''}
     <h4>Coach notes</h4>${priv}<form class="hq-nf" data-hq-notef="${E(a.id)}"><label for="hqNote" class="hq-sr">New note</label><textarea id="hqNote" maxlength="1000" placeholder="Write a note about ${E(a.first)}"></textarea><button class="btn">Add note</button></form><ul class="hq-notes">${noteList(a.id)}</ul>`,null,()=>{if(TT.route=='roll'&&TT.param=='notes')TT.render()})}
 const noteList=id=>notes(id).slice().reverse().map(n=>`<li><div><small class="meta">${n.date?short(n.date):'Earlier'}</small><p>${E(n.text)}</p></div><button type="button" class="hq-dx" data-hq-delnote="${E(n.id)}" data-hq-aid="${E(id)}" aria-label="Delete this note">✕</button></li>`).join('')||'<li class="meta">No notes yet.</li>';
+
+TT.roll={mark(l){R.last=null;setMarks(l);toast(`Marked ${pl(l.length,'athlete')}`,rollUndo)}};
 
 /* ==================== STOPWATCH ==================== */
 /* All times are whole hundredths. The clock is a start timestamp, never a counter, so hidden tabs and re-renders cannot slow it. */

@@ -32,7 +32,7 @@ tabs.addEventListener('keydown',e=>{if(phone.matches)return;
   else if(k=='ArrowRight'||k=='ArrowLeft'){const i=top.indexOf(g?g.querySelector('.sh-gb'):e.target);if(i<0)return;e.preventDefault();closeGroup();top[(i+(k=='ArrowRight'?1:top.length-1))%top.length].focus()}});
 phone.addEventListener('change',()=>{setSheet(false);closeGroup()});
 
-const TITLE={roster:'Roster',coaches:'Coaches',photos:'Photos',meets:'Meets',signup:'Sign up for a meet',practice:'Practice',training:'Training plan',records:'School records',rankings:'Idaho rankings',games:'Games',hq:'Coach home',roll:'Take roll',entries:'Meet entries',timer:'Meet timer',data:'Import and export',compare:'Compare athletes',chasing:'Chasing records'};
+const TITLE={roster:'Roster',coaches:'Coaches',photos:'Photos',meets:'Meets',signup:'Sign up for a meet',checkin:'Practice check-in',guide:'Coach guide',practice:'Practice',training:'Training plan',records:'School records',rankings:'Idaho rankings',games:'Games',hq:'Coach home',roll:'Take roll',entries:'Meet entries',timer:'Meet timer',data:'Import and export',compare:'Compare athletes',chasing:'Chasing records'};
 const BASE='South Fremont Cougars Track and Field';
 function setTitle(r,param){let t=TITLE[r]||'';
   if(param&&r=='athlete'){const a=TT.S.athletes.find(a=>a.id==param);t=a?a.first+' '+a.last:'Athlete'}

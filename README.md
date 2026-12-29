@@ -3,8 +3,13 @@ South Fremont Cougars Track & Field site, live at jumpalpha.github.io/south-frem
 
 - `index.html` shell, `app.css` base look + three themes, `app.js` core (data, saving, router, base pages).
 - `mod_*.js` / `mod_*.css` each own a feature and talk to the core only through `window.TT` (bottom of `app.js`).
-  Load order: athletes, meets, lineup, rankings, coach, shell.
+  Load order: athletes, meets, lineup, rankings, coach, games, checkin, guide, shell.
+- `mod_guide.js` is the coach guide. When a button's name or a feature changes, update it.
 - `config.js` backend URL (Google Apps Script on the school account). `data/marks.json` athlete marks from athletic.net.
+
+## Practice check-in
+`mod_checkin` talks to `practice_()` in `backend/Code.gs` (actions checkin, checkout, absence, absenceStatus, absenceCancel, practiceLoad, absenceDecide).
+Rows go on the Sheet's "Check-ins" tab, never through `save`. `TT.S.practice` is coach-only.
 
 ## Module contract
 - `TT.addView('name', ()=>html, {coach:true, anet:true})` adds or replaces page `#name`. `#name/x` gives `TT.param=='x'`.

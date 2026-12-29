@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="mod_rankings.css">
 <link rel="stylesheet" href="mod_coach.css">
 <link rel="stylesheet" href="mod_games.css">
+<link rel="stylesheet" href="mod_checkin.css">
+<link rel="stylesheet" href="mod_guide.css">
 <link rel="stylesheet" href="mod_shell.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;family=Cinzel:wght@600;700;900&amp;family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;family=Cinzel:wght@600;700;900&amp;family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
 </head><body>
@@ -37,13 +39,13 @@
     <div class="sh-g"><button type="button" class="sh-gb" aria-expanded="false" aria-controls="shm-meets">Meets<svg class="sh-ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><b class="sh-gh">Meets</b>
       <div class="sh-m" id="shm-meets"><a href="#meets">Meet schedule</a><a href="#signup">Sign up for a meet</a></div></div>
     <div class="sh-g"><button type="button" class="sh-gb" aria-expanded="false" aria-controls="shm-train">Training<svg class="sh-ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><b class="sh-gh">Training</b>
-      <div class="sh-m" id="shm-train"><a href="#practice">Practice schedule</a><a href="#training">Training plan</a></div></div>
+      <div class="sh-m" id="shm-train"><a href="#checkin">Check in or ask off</a><a href="#practice">Practice schedule</a><a href="#training">Training plan</a></div></div>
     <div class="sh-g"><button type="button" class="sh-gb" aria-expanded="false" aria-controls="shm-rec">Records<svg class="sh-ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><b class="sh-gh">Records</b>
       <div class="sh-m" id="shm-rec"><a href="#records">School records</a><a href="#rankings">Idaho rankings</a><a href="#chasing">Close to moving up</a></div></div>
     <div class="sh-g"><button type="button" class="sh-gb" aria-expanded="false" aria-controls="shm-more">More<svg class="sh-ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><b class="sh-gh">More</b>
       <div class="sh-m" id="shm-more"><a href="#games">Games</a><button type="button" data-sh="theme">Change the look</button><button type="button" data-sh="install" id="shInst">Get the app</button></div></div>
     <div class="sh-g co"><button type="button" class="sh-gb" aria-expanded="false" aria-controls="shm-coach">Coach<svg class="sh-ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><b class="sh-gh">Coach</b>
-      <div class="sh-m" id="shm-coach"><a href="#hq" class="co">Coach home</a><a href="#roll" class="co">Take roll</a><a href="#entries" class="co">Meet entries <i class="sh-n" hidden></i></a><a href="#timer" class="co">Stopwatch</a><a href="#data" class="co">Import and export</a><button type="button" data-sh="out" class="co">Sign out</button></div></div>
+      <div class="sh-m" id="shm-coach"><a href="#hq" class="co">Coach home</a><a href="#guide" class="co">Coach guide</a><a href="#roll" class="co">Take roll</a><a href="#entries" class="co">Meet entries <i class="sh-n" hidden></i></a><a href="#timer" class="co">Stopwatch</a><a href="#data" class="co">Import and export</a><button type="button" data-sh="out" class="co">Sign out</button></div></div>
   </div>
   <div class="sh-tools">
     <button type="button" class="sh-ib" data-sh="search" aria-haspopup="dialog" aria-label="Search" title="Search (Ctrl or Cmd + K)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
@@ -78,7 +80,8 @@
 
 <dialog class="sh-dlg" id="shCoach" aria-labelledby="shCoachH"><div class="sh-dh"><h2 id="shCoachH">Coach sign in</h2><button type="button" class="mini" data-sh="close">Close</button></div>
   <p class="meta">For Cougars coaches. Enter the coach PIN to take roll, set meet entries and post news. This device stays signed in until you sign out.</p>
-  <div id="coachBox"></div></dialog>
+  <div id="coachBox"></div>
+  <p class="gd-new"><a href="#guide" data-gd-link>New here? Read the coach guide</a></p></dialog>
 <dialog class="sh-dlg sh-find" id="shFind" aria-label="Search"><div class="sh-fh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="shQ" type="search" placeholder="Athlete, meet, event or page" aria-label="Search athletes, meets, records and pages" role="combobox" aria-expanded="true" aria-controls="shRes" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="mini" data-sh="close">Close</button></div><div id="shRes" role="listbox" aria-label="Results"></div></dialog>
 <dialog class="sh-dlg" id="shApp" aria-labelledby="shAppH"><div class="sh-dh"><h2 id="shAppH">Get the app</h2><button type="button" class="mini" data-sh="close">Close</button></div>
   <p>Put Cougar Track on your home screen. It opens full screen and keeps the last copy you saw when there is no signal at a meet.</p>
@@ -94,6 +97,8 @@
 <script src="mod_rankings.js"></script>
 <script src="mod_coach.js"></script>
 <script src="mod_games.js"></script>
+<script src="mod_checkin.js"></script>
+<script src="mod_guide.js"></script>
 <script src="mod_shell.js"></script>
 <script>TT.boot()</script>
 </body></html>

@@ -6,7 +6,7 @@ const b=s=>`<b>${s}</b>`,go=(h,t)=>`<a href="#${h}">${t}</a>`;
 /* [title, when you need it, link, steps, good to know] */
 const G=[
  ['Sign in','Once on each phone or computer','',[
-   `Tap ${b('Coach sign in')} at the top and enter your own PIN. No PIN? Ask Coach Dopp.`,
+   `Tap ${b('Coach sign in')} at the top and enter your own PIN. No PIN? Ask Coach Rupp.`,
    `You stay signed in until you choose ${b('Sign out')} in the Coach menu.`,
    `On a phone, open ${b('More')}, then ${b('Get the app')} to put ${SITE} on your home screen.`],
    'Do not share your PIN. It opens roll, paperwork and private notes. On a shared computer, sign out when you finish.'],
@@ -34,6 +34,11 @@ const G=[
    `Tap ${b('Edit')} on a workout to change its day, name, drills, sets, reps, distance, effort or rest. Tap ${b('Save')}.`,
    `${b('+ New workout')} adds one. ${b('Copy to week')} puts this week's workouts into next week.`],
    'Copying replaces what that group already had in the next week. Undo copy shows until you move on. Any coach can change any group, so talk before you change someone else\'s.'],
+ ['Reuse a workout','Any time','training',[
+   `On the ${b('Training plan')}, tap ${b('Save for reuse')} on a workout you like.`,
+   `To use it, tap ${b('Saved workouts')}, find it and tap ${b('Use')}.`,
+   `Pick the event group, the day and as many weeks as you want. Tap ${b('Add')}.`],
+   'It goes in as a copy, so you can edit it in one week without changing the others. It never replaces a workout that is already there. All coaches share the list, and athletes cannot see it.'],
  ['Open a meet for sign-ups','Before each meet','meets',[
    `Open ${b('Meets')} and turn ${b('Sign-ups')} on for the meet.`,
    'Give athletes the team code. They pick their name and up to 4 events, relays included.',
@@ -46,7 +51,7 @@ const G=[
    `Open ${b('Checks')}. It finds athletes over 4 events, short relays and close deadlines.`]],
  ['Send entries to athletic.net','Before the entry deadline','entries',[
    `In ${b('Meet entries')}, open ${b('Sign-ups and send')}, type your name and tap ${b('Send to athletic.net')}.`,
-   'Then tell Coach Dopp. This puts the lineup in line. It does not enter anyone by itself.',
+   'Then tell Coach Rupp. This puts the lineup in line. It does not enter anyone by itself.',
    'A coach checks the entries and gives the OK before they are saved on athletic.net.'],
    'Always confirm on athletic.net before the deadline. Some meets charge entry fees.'],
  ['Use the stopwatch','Speed days','timer',[
@@ -69,13 +74,13 @@ const G=[
    'News and approved photos are public.'],
  ['Refresh rankings','About every two weeks in season','rankings',[
    `Open ${b('Idaho rankings')}, type your name and tap ${b('Request a refresh')}.`,
-   'Tell Coach Dopp too. The refresh runs from his computer, so it is not instant.']]];
+   'Tell Coach Rupp too. He asks Coach Dopp, whose computer runs the refresh, so it is not instant.']]];
 const FIX=[
  ['It says "Not saved yet" or "No signal"','Your change is kept on this device and goes out when the connection is back. Keep the page open until it says Saved.'],
  ['Two coaches are working at once','That is fine. Changes are combined. If you both change the same thing, check it afterward.'],
  ['An athlete is not in the name list','Add them on the Roster page. They may need to reload the site.'],
  ['An athlete says the code is wrong','Check-in uses the 4 numbers on today\'s roll page. Sign-ups and absence requests use the team code. After several wrong tries they wait 15 minutes.'],
- ['Something looks old','Reload the page. If it is still wrong, tell Coach Dopp what page you were on.']];
+ ['Something looks old','Reload the page. If it is still wrong, tell Coach Rupp what page you were on.']];
 const pub=[['Everyone can see','Roster, meets, practice, workouts, news, records, rankings and approved photos'],['Only coaches can see','Roll, check-ins, absence requests, paperwork, notes, sign-ups, lineups and practice times']];
 const card=([t,w,h,s,k],i)=>`<details class="card gd-c" id="gd-${i}"><summary><span><b>${t}</b><small>${w}</small></span></summary><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol>${k?`<p class="gd-k"><b>Good to know:</b> ${k}</p>`:''}${h?`<p class="gd-go co">${go(h,'Open this page')}</p>`:''}</details>`;
 T.addView('guide',()=>`<section class="band gd"><div class="wrap">${T.head('Coach guide','<button type="button" class="btn ghost gd-np" data-gd-print>Print</button>')}

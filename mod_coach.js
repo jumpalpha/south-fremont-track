@@ -197,6 +197,7 @@ function sheet(id){const a=ath(id);if(!a||!TT.COACH)return;const ds=rollDates(),
     <h4>Coach notes</h4>${priv}<form class="hq-nf" data-hq-notef="${E(a.id)}"><label for="hqNote" class="hq-sr">New note</label><textarea id="hqNote" maxlength="1000" placeholder="Write a note about ${E(a.first)}"></textarea><button class="btn">Add note</button></form><ul class="hq-notes">${noteList(a.id)}</ul>`,null,()=>{if(TT.route=='roll'&&TT.param=='notes')TT.render()})}
 const noteList=id=>notes(id).slice().reverse().map(n=>`<li><div><small class="meta">${n.date?short(n.date):'Earlier'}</small><p>${E(n.text)}</p></div><button type="button" class="hq-dx" data-hq-delnote="${E(n.id)}" data-hq-aid="${E(id)}" aria-label="Delete this note">✕</button></li>`).join('')||'<li class="meta">No notes yet.</li>';
 
+TT.hq={dlg,close:closeDlg,toast};
 TT.roll={mark(l){R.last=null;setMarks(l);toast(`Marked ${pl(l.length,'athlete')}`,rollUndo)}};
 
 /* ==================== STOPWATCH ==================== */
